@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영도다리 · 종로3가</title>
+<meta property="og:title" content="영도다리 · 종로3가">
+<meta property="og:description" content="위치 · 매장 · 메뉴 한 페이지 정리">
+<meta property="og:image" content="img/food2.jpg">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--mut:#8b949e;--acc:#3fb950;--key:#79c0ff;--str:#a5d6ff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f56}.bar i+i{background:#ffbd2e}.bar i+i+i{background:#27c93f}
+.term pre{padding:12px 14px;white-space:pre-wrap;word-break:break-all}
+.p{color:var(--acc)}.k{color:var(--key)}.s{color:var(--str)}.c{color:var(--mut)}
+.cur::after{content:"▋";animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+h2{margin:28px 0 10px;font-size:14px;color:var(--mut)}
+h2::before{content:"## ";color:var(--acc)}
+img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid img{aspect-ratio:1;object-fit:cover}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns a{flex:1;text-align:center;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-weight:600}
+.btns a:hover{border-color:var(--acc)}
+footer{margin:36px 0 12px;text-align:center;color:var(--mut)}
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh}
+dialog::backdrop{background:rgba(0,0,0,.9)}
+dialog img{max-width:96vw;max-height:92vh;width:auto;border:0;cursor:zoom-out}
+</style>
+</head>
+<body>
+<main>
+<div class="term">
+<div class="bar"><i></i><i></i><i></i></div>
+<pre class="mono"><span class="p">~$</span> cat place.json
+{
+  <span class="k">"name"</span>: <span class="s">"영도다리"</span>,
+  <span class="k">"addr"</span>: <span class="s">"서울 종로구 돈화문로11길 24 1층"</span>,
+  <span class="k">"near"</span>: <span class="s">"종로3가역"</span>,
+  <span class="k">"type"</span>: <span class="s">"해산물 · 막회 · 볶음"</span>
+}
+<span class="p">~$</span> <span class="cur"></span></pre>
+</div>
+
+<h2>위치</h2>
+<img src="img/map.png" alt="종로3가역에서 가게까지 가는 지도">
+<div class="btns">
+<a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EB%8F%88%ED%99%94%EB%AC%B8%EB%A1%9C11%EA%B8%B8%2024">네이버지도</a>
+<a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EB%8F%88%ED%99%94%EB%AC%B8%EB%A1%9C11%EA%B8%B8%2024">카카오맵</a>
+</div>
+
+<h2>가게 앞</h2>
+<img src="img/outside.jpg" alt="가게 건물 외관">
+
+<h2>매장</h2>
+<img src="img/inside.jpg" alt="매장 내부">
+
+<h2>음식</h2>
+<div class="grid">
+<img src="img/food1.jpg" alt="쌈 채소와 해산물 한 접시">
+<img src="img/food2.jpg" alt="양념 볶음 요리">
+</div>
+
+<h2>메뉴판</h2>
+<img src="img/menu.jpg" alt="메뉴판">
+
+<footer class="mono"><a href="../" style="color:var(--key)">cd ..</a><br>// built with Claude Code · hosted on GitHub Pages</footer>
+</main>
+
+<dialog id="z"></dialog>
+<script>
+const z=document.getElementById('z'),zi=z.appendChild(new Image());
+document.querySelectorAll('main img').forEach(i=>i.onclick=()=>{zi.src=i.src;zi.alt=i.alt;z.showModal()});
+z.onclick=()=>z.close();
+</script>
+</body>
+</html>
